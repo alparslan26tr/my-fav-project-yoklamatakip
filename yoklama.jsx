@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Plus, Minus, Trash2, BookOpen, AlertCircle, CheckCircle, Save, X, AlertTriangle, Clock, Calendar, Palette, Linkedin } from 'lucide-react';
 
-// --- SABİTLER ---
 
-// Kullanıcının seçebileceği renk paleti
 const COLORS = [
   { id: 'indigo', name: 'Mor', border: 'border-indigo-500/50', text: 'text-indigo-400', bg: 'bg-indigo-500', gradient: 'from-indigo-500/10' },
   { id: 'blue',   name: 'Mavi', border: 'border-blue-500/50', text: 'text-blue-400', bg: 'bg-blue-500', gradient: 'from-blue-500/10' },
@@ -13,11 +11,9 @@ const COLORS = [
   { id: 'red',    name: 'Kırmızı', border: 'border-red-500/50', text: 'text-red-400', bg: 'bg-red-500', gradient: 'from-red-500/10' },
 ];
 
-/**
- * Ana Uygulama Bileşeni
- */
+
 export default function App() {
-  // --- STATE YÖNETİMİ ---
+  
 
   const [courses, setCourses] = useState(() => {
     try {
@@ -45,12 +41,12 @@ export default function App() {
   const [newCourseLimit, setNewCourseLimit] = useState('');
   const [newCourseColor, setNewCourseColor] = useState('indigo');
 
-  // --- LOCALSTORAGE ---
+
   useEffect(() => {
     localStorage.setItem('attendance-courses', JSON.stringify(courses));
   }, [courses]);
 
-  // --- YARDIMCI FONKSİYONLAR ---
+
 
   const closeConfirmModal = () => setConfirmModal({ ...confirmModal, isOpen: false });
 
@@ -67,7 +63,7 @@ export default function App() {
 
   const getColor = (id) => COLORS.find(c => c.id === id) || COLORS[0];
 
-  // --- İŞLEM FONKSİYONLARI ---
+
 
   const handleAddCourse = (e) => {
     e.preventDefault();
@@ -162,7 +158,7 @@ export default function App() {
 
   const activeHistoryCourse = courses.find(c => c.id === historyModal);
 
-  // --- RENDER ---
+  
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100 font-sans selection:bg-indigo-500 selection:text-white pb-24 flex flex-col">
       
@@ -442,4 +438,5 @@ export default function App() {
       )}
     </div>
   );
+
 }
